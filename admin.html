@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molla Topup | Admin Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d1b;color:#f5f7ff;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+.wrap{width:min(1050px,94%);margin:auto}.head{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #283653}.brand{font-size:22px;font-weight:900}.brand span{color:#67e8f9}.tag{color:#fbd38d;font-size:12px;border:1px solid #765c30;padding:6px 10px;border-radius:20px}
+main{padding:28px 0}.panel{background:#121a2e;border:1px solid #283653;border-radius:18px;padding:22px;margin:16px 0}.muted{color:#aab5cc}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#0d1528;border:1px solid #283653;border-radius:13px;padding:16px}.stat strong{font-size:25px;display:block;margin-top:8px}.field{margin:12px 0}.field label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px}.field input{width:100%;padding:12px;background:#090f20;border:1px solid #35415c;border-radius:9px;color:white;font:inherit}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(90deg,#22d3ee,#a78bfa);color:#08111e}.ok{background:#14532d;color:#dcfce7}.no{background:#7f1d1d;color:#fee2e2}.login{max-width:420px;margin:45px auto}.notice{font-size:12px;line-height:1.65;color:#fbd38d}.orders{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid #283653;font-size:13px}th{color:#aab5cc}.status{font-size:11px;padding:5px 8px;border-radius:20px;background:#3b2d13;color:#fbd38d}.actions{display:flex;gap:7px}.hidden{display:none}.logout{background:#26334e;color:white}@media(max-width:650px){.grid{grid-template-columns:1fr}.head{align-items:flex-start;gap:10px;flex-direction:column}}
+</style></head>
+<body><header class="wrap head"><div class="brand">MOLLA <span>TOPUP</span> / ADMIN</div><div class="tag">DEMO ONLY — NOT SECURE FOR LIVE USE</div></header>
+<main class="wrap">
+<section id="login" class="panel login"><h2>Admin Login</h2><p class="muted">ডেমো ড্যাশবোর্ড দেখতে যেকোনো username ও password লিখুন।</p>
+<div class="field"><label>Username</label><input id="user" placeholder="Admin username"></div>
+<div class="field"><label>Password</label><input id="pass" type="password" placeholder="Password"></div>
+<button class="btn primary" id="loginBtn">ডেমো Login</button>
+<p class="notice">সতর্কতা: এটি শুধু ডিজাইন প্রিভিউ। এখানে কোনো আসল লগইন যাচাই হয় না। এই পেজে বাস্তব পাসওয়ার্ড ব্যবহার করবেন না।</p></section>
+<section id="dashboard" class="hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="margin-bottom:4px">Admin Dashboard</h1><p class="muted" style="margin-top:0">স্বাগতম, Admin</p></div><button class="btn logout" id="logoutBtn">Logout</button></div>
+<div class="grid"><div class="stat"><span class="muted">মোট অর্ডার</span><strong id="total">3</strong></div><div class="stat"><span class="muted">Pending</span><strong id="pending">2</strong></div><div class="stat"><span class="muted">Completed</span><strong id="done">1</strong></div></div>
+<div class="panel"><h2>অর্ডার ম্যানেজমেন্ট</h2><p class="muted">নিচের অর্ডারগুলো কেবল নমুনা ডেটা। কোনো বাস্তব কাস্টমারের অর্ডার নয়।</p><div class="orders"><table><thead><tr><th>Order ID</th><th>Game</th><th>Player ID</th><th>Package</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows">
+<tr data-status="pending"><td>DEMO-1001</td><td>Free Fire</td><td>123456789</td><td>Starter Pack</td><td><span class="status">Pending</span></td><td><div class="actions"><button class="btn ok">Approve</button><button class="btn no">Reject</button></div></td></tr>
+<tr data-status="pending"><td>DEMO-1002</td><td>PUBG Mobile</td><td>987654321</td><td>UC Pack</td><td><span class="status">Pending</span></td><td><div class="actions"><button class="btn ok">Approve</button><button class="btn no">Reject</button></div></td></tr>
+<tr data-status="done"><td>DEMO-1003</td><td>Free Fire MAX</td><td>456789123</td><td>Value Pack</td><td><span class="status" style="background:#123b2a;color:#bbf7d0">Completed</span></td><td>—</td></tr>
+</tbody></table></div></div>
+<div class="panel"><h3>পরবর্তী লাইভ সেটআপের আগে</h3><ul class="muted"><li>সার্ভার-সাইড Admin authentication ও encrypted password storage</li><li>Database-এ অর্ডার সংরক্ষণ এবং audit log</li><li>Payment provider-এর অনুমোদিত merchant setup</li><li>HTTPS, privacy policy, refund policy ও customer support</li></ul><p class="notice">Approve বাটনটি শুধু এই ডেমো স্ক্রিনে status বদলায়। এটি কোনো গেমে টপ-আপ করে না এবং পেমেন্ট যাচাই করে না।</p></div>
+</section></main>
+<script>
+const login=document.getElementById('login'),dash=document.getElementById('dashboard');
+document.getElementById('loginBtn').onclick=()=>{if(!document.getElementById('user').value||!document.getElementById('pass').value){alert('ডেমো দেখার জন্য যেকোনো username ও password লিখুন।');return;}login.classList.add('hidden');dash.classList.remove('hidden');};
+document.getElementById('logoutBtn').onclick=()=>{dash.classList.add('hidden');login.classList.remove('hidden');};
+function counts(){let rows=[...document.querySelectorAll('#rows tr')];document.getElementById('total').textContent=rows.length;document.getElementById('pending').textContent=rows.filter(r=>r.dataset.status==='pending').length;document.getElementById('done').textContent=rows.filter(r=>r.dataset.status==='done').length;}
+document.querySelectorAll('#rows tr').forEach(row=>row.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{let done=btn.textContent==='Approve';row.dataset.status=done?'done':'rejected';row.children[4].innerHTML='<span class="status" style="background:'+(done?'#123b2a;color:#bbf7d0':'#451b25;color:#fecdd3')+'">'+(done?'Completed':'Rejected')+'</span>';row.children[5].textContent='—';counts();}));
+</script></body></html>
