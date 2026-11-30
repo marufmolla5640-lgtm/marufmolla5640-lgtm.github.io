@@ -1,87 +1,28 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d1b">
-<title>Molla Topup | Game Top-up Store</title>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molla Topup</title>
 <style>
-:root{--bg:#090d1b;--panel:#121a2e;--panel2:#18233d;--text:#f5f7ff;--muted:#aab5cc;--a:#8b5cf6;--b:#22d3ee;--line:#283653}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#25205a 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-.wrap{width:min(1100px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:23px;font-weight:900;letter-spacing:.5px}.brand span{color:var(--b)}.tag{border:1px solid #31566a;color:#8deaff;border-radius:30px;padding:7px 12px;font-size:12px}
-.hero{padding:42px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}.eyebrow{color:var(--b);font-weight:700;font-size:13px;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);line-height:1.8}.hero-card{background:linear-gradient(145deg,#28205d,#142c4c);border:1px solid #51418a;border-radius:24px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 60px #0006}.orb{font-size:52px}.hero-card strong{font-size:25px}.hero-card small{color:#c8d6ee}
-section{padding:25px 0 35px}.section-title{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:17px;cursor:pointer;transition:.2s}.game:hover,.game.active{border-color:var(--b);transform:translateY(-2px);background:var(--panel2)}.game .emoji{font-size:30px}.game b{display:block;margin-top:9px}.game small{color:var(--muted)}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:22px}.box h3{margin:0 0 16px}.field{margin:13px 0}.field label{display:block;color:#cbd5e1;font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;background:#0b1223;border:1px solid #34415e;color:white;border-radius:10px;padding:13px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--b)}.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pkg{border:1px solid #35415c;border-radius:12px;padding:12px;background:#0d1528;cursor:pointer}.pkg.selected{border-color:var(--a);background:#211b45}.pkg small{display:block;color:var(--muted);margin-top:5px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.payinfo{background:#0c1426;border:1px dashed #465779;border-radius:12px;padding:13px;margin-top:12px;color:#dbeafe;font-size:13px}.btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px;color:#07111e;background:linear-gradient(90deg,var(--b),#a78bfa);cursor:pointer;margin-top:10px}.notice{color:#fbd38d;font-size:12px;line-height:1.6;margin-top:12px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:30px}
-@media(max-width:760px){.hero,.layout{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.hero{padding-top:20px}.hero-card{min-height:170px}}
-</style>
-</head>
-<body>
-<header class="wrap top"><div class="brand">MOLLA <span>TOPUP</span></div><div class="tag">MANUAL TOP-UP STORE</div></header>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#20242b;font-family:Arial,"Noto Sans Bengali",sans-serif}.top{background:#101820;color:white;padding:22px 16px;text-align:center}.top h1{margin:0 0 6px;font-size:26px}.top p{margin:0;color:#d5dce4}.wrap{max-width:850px;margin:18px auto;padding:0 12px}.notice{background:#fff7df;border:1px solid #f1d37b;padding:12px;border-radius:10px;margin-bottom:16px;font-size:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid #ddd;background:white;padding:10px 13px;border-radius:9px;font-weight:bold}.tabs button.active{background:#172b4d;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pack{background:white;border:1px solid #ddd;border-radius:9px;padding:14px 10px;text-align:center;cursor:pointer;min-height:75px}.pack.selected{border:2px solid #22a6c7;background:#f0fbff}.pack b{display:block;font-size:17px;margin-bottom:8px}.price{color:#168b4b;font-weight:bold;font-size:17px}.section{background:white;padding:18px;border-radius:12px;margin-top:20px}.section h2{font-size:20px;margin:0 0 14px}.field{margin:12px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #ccd1d8;border-radius:8px;font-size:16px}.pay{background:#f2f7ff;padding:12px;border-radius:8px;line-height:1.8}.submit{width:100%;padding:14px;background:#12864b;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold;margin-top:14px}.small{font-size:12px;color:#667;margin-top:12px}@media(max-width:420px){.grid{gap:7px}.pack{padding:12px 6px}.pack b{font-size:15px}}
+</style></head><body>
+<header class="top"><h1>🎮 Molla Topup</h1><p>Fast & Easy Game Top-Up</p></header>
 <main class="wrap">
-<div class="hero">
- <div><div class="eyebrow">YOUR GAMING TOP-UP STORE</div><h1>Level Up.<br><span style="color:#67e8f9">Top Up Fast.</span></h1><p>Free Fire, PUBG Mobile এবং আরও গেমের টপ-আপ অর্ডার দিন সহজেই। পেমেন্ট যাচাই করে ম্যানুয়ালি অর্ডার সম্পন্ন করা হবে।</p></div>
- <div class="hero-card"><div class="orb">🎮 💎</div><div><strong>Molla Topup</strong><br><small>Simple • Secure • Manual Order</small></div></div>
-</div>
-<section><h2 class="section-title">গেম নির্বাচন করুন</h2><p class="sub">যে গেমে টপ-আপ করতে চান সেটি বেছে নিন।</p>
-<div class="games" id="games">
- <div class="game active" data-game="Free Fire"><span class="emoji">🔥</span><b>Free Fire</b><small>Diamond Top-up</small></div>
- <div class="game" data-game="PUBG Mobile"><span class="emoji">🪖</span><b>PUBG Mobile</b><small>UC Top-up</small></div>
- <div class="game" data-game="Free Fire MAX"><span class="emoji">💎</span><b>Free Fire MAX</b><small>Diamond Top-up</small></div>
- <div class="game" data-game="Other Games"><span class="emoji">🕹️</span><b>অন্যান্য গেম</b><small>Contact for availability</small></div>
-</div></section>
-<section><h2 class="section-title">অর্ডার তৈরি করুন</h2><p class="sub">সঠিক Player ID দিন। ভুল ID দিলে অর্ডার সম্পন্ন নাও হতে পারে।</p>
-<div class="layout">
- <div class="box"><h3>১. গেম ও প্যাকেজ</h3>
-  <div class="field"><label>নির্বাচিত গেম</label><input id="gameName" value="Free Fire" readonly></div>
-  <div class="field"><label>প্যাকেজ</label><div class="packages" id="packages">
-   <div class="pkg selected" data-package="Starter pack (demo)" data-price="Demo price">Starter Pack<small>দাম পরে যোগ হবে</small></div>
-   <div class="pkg" data-package="Popular pack (demo)" data-price="Demo price">Popular Pack<small>দাম পরে যোগ হবে</small></div>
-   <div class="pkg" data-package="Value pack (demo)" data-price="Demo price">Value Pack<small>দাম পরে যোগ হবে</small></div>
-   <div class="pkg" data-package="Custom pack (demo)" data-price="Demo price">Custom Pack<small>দাম পরে যোগ হবে</small></div>
-  </div></div>
-  <div class="field"><label>Player ID / Character ID</label><input id="player" placeholder="আপনার Player ID লিখুন"></div>
-  <div class="field"><label>Server ID (যদি প্রযোজ্য হয়)</label><input id="server" placeholder="Server ID"></div>
- </div>
- <div class="box"><h3>২. পেমেন্ট ও যোগাযোগ</h3>
-  <div class="field"><label>পেমেন্ট মাধ্যম</label><select id="method"><option>bKash</option><option>Nagad</option></select></div>
-  <div class="payinfo"><b>পেমেন্ট নম্বর:</b> <span style="color:#fbd38d">এখানে আপনার অনুমোদিত ব্যবসায়িক নম্বর যোগ করুন</span><br><span class="hint">পেমেন্ট নেওয়ার আগে নম্বর ও ব্যবসার অনুমতি যাচাই করুন।</span></div>
-  <div class="field"><label>Transaction ID</label><input id="trx" placeholder="পেমেন্টের TrxID"></div>
-  <div class="field"><label>যোগাযোগের নম্বর</label><input id="contact" placeholder="01XXXXXXXXX"></div>
-  <button class="btn" id="submit">অর্ডার তথ্য তৈরি করুন</button>
-  <p class="notice">এটি একটি প্রাথমিক ডেমো। এখনো কোনো টাকা নেওয়া, অর্ডার সংরক্ষণ, SMS বা স্বয়ংক্রিয় টপ-আপ চালু নেই। লাইভ করার আগে নিরাপদ সার্ভার, ডেটাবেস, গোপনীয়তা নীতি ও অ্যাডমিন লগইন প্রয়োজন।</p>
- </div>
-</div>
-<div class="box" id="result" style="display:none;margin-top:18px"><h3>অর্ডারের সারাংশ</h3><pre id="summary" style="white-space:pre-wrap;color:#dbeafe;font-family:inherit"></pre><p class="hint">এই সারাংশটি কপি করে সাইটের মালিক/সাপোর্টে পাঠানোর জন্য। ডেমো অর্ডারটি সার্ভারে জমা হয়নি।</p></div>
-</section>
-</main>
-<footer class="wrap footer">© 2026 Molla Topup. All rights reserved. | Demo website — not accepting payments.</footer>
+<div class="notice">প্যাকেজ বেছে নিয়ে Player ID ও পেমেন্ট তথ্য দিন। অর্ডার নিশ্চিত করার আগে নম্বর ও দাম ভালোভাবে মিলিয়ে নিন।</div>
+<div class="tabs" id="tabs"></div><div class="grid" id="packages"></div>
+<section class="section"><h2>২. Account Info</h2>
+<div class="field"><label>Player ID / UID *</label><input id="player" placeholder="আপনার Player ID লিখুন"></div>
+<div class="field"><label>Server ID (যদি প্রয়োজন হয়)</label><input id="server" placeholder="Server ID"></div>
+<div class="field"><label>যোগাযোগের মোবাইল নম্বর *</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label>পেমেন্ট মাধ্যম</label><select id="method"><option>bKash</option><option>Nagad</option></select></div>
+<div class="pay">পেমেন্ট নম্বর: <b>01898289450</b><br><b style="color:#c0392b">শুধুমাত্র Send Money করবেন।</b><br>Cash Out বা অন্য কোনো অপশন ব্যবহার করবেন না। টাকা পাঠানোর পর Transaction ID দিন।</div>
+<div class="field"><label>Transaction ID *</label><input id="trx" placeholder="TrxID লিখুন"></div>
+<button class="submit" onclick="order()">অর্ডারের তথ্য তৈরি করুন</button>
+<div id="result" class="small"></div><p class="small">এটি GitHub Pages-এর স্ট্যাটিক ডেমো। এই ফর্ম অর্ডার সার্ভারে পাঠায় না বা পেমেন্ট যাচাই করে না। অর্ডার নিতে নিরাপদ backend/database ও admin ব্যবস্থা লাগবে।</p>
+</section></main>
 <script>
-let chosenPackage=document.querySelector('.pkg.selected');
-document.querySelectorAll('.game').forEach(el=>el.addEventListener('click',()=>{
- document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));el.classList.add('active');
- document.getElementById('gameName').value=el.dataset.game;
-}));
-document.querySelectorAll('.pkg').forEach(el=>el.addEventListener('click',()=>{
- document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');chosenPackage=el;
-}));
-document.getElementById('submit').addEventListener('click',()=>{
- const player=document.getElementById('player').value.trim();
- const trx=document.getElementById('trx').value.trim();
- const contact=document.getElementById('contact').value.trim();
- if(!player||!trx||!contact){alert('Player ID, Transaction ID এবং যোগাযোগের নম্বর পূরণ করুন।');return;}
- const lines=[
- 'MOLLA TOPUP — DEMO ORDER',
- 'Game: '+document.getElementById('gameName').value,
- 'Package: '+chosenPackage.dataset.package,
- 'Price: Not configured',
- 'Player ID: '+player,
- 'Server ID: '+(document.getElementById('server').value.trim()||'Not provided'),
- 'Payment: '+document.getElementById('method').value,
- 'Transaction ID: '+trx,
- 'Contact: '+contact
- ];
- document.getElementById('summary').textContent=lines.join('\n');
- document.getElementById('result').style.display='block';
-});
-</script>
-</body></html>
+const defaults={"Free Fire Diamonds": [{"name": "25 Diamonds", "base": 22, "price": 25}, {"name": "50 Diamonds", "base": 37, "price": 45}, {"name": "100 Diamonds", "base": 74, "price": 85}, {"name": "115 Diamonds", "base": 78, "price": 90}, {"name": "240 Diamonds", "base": 156, "price": 175}, {"name": "355 Diamonds", "base": 234, "price": 260}, {"name": "480 Diamonds", "base": 312, "price": 345}, {"name": "610 Diamonds", "base": 395, "price": 435}, {"name": "725 Diamonds", "base": 473, "price": 525}, {"name": "850 Diamonds", "base": 551, "price": 610}, {"name": "965 Diamonds", "base": 629, "price": 695}, {"name": "1090 Diamonds", "base": 707, "price": 780}, {"name": "1240 Diamonds", "base": 790, "price": 870}, {"name": "1480 Diamonds", "base": 946, "price": 1045}, {"name": "1850 Diamonds", "base": 1185, "price": 1305}, {"name": "2530 Diamonds", "base": 1580, "price": 1740}, {"name": "3140 Diamonds", "base": 1975, "price": 2175}, {"name": "3770 Diamonds", "base": 2370, "price": 2610}, {"name": "5060 Diamonds", "base": 3160, "price": 3480}, {"name": "7590 Diamonds", "base": 4740, "price": 5215}, {"name": "10120 Diamonds", "base": 6320, "price": 6955}, {"name": "15180 Diamonds", "base": 9480, "price": 10430}, {"name": "20240 Diamonds", "base": 12640, "price": 13905}, {"name": "25300 Diamonds", "base": 15800, "price": 17380}, {"name": "Weekly", "base": 157, "price": 175}, {"name": "Monthly", "base": 780, "price": 860}, {"name": "Weekly+Monthly", "base": 937, "price": 1035}, {"name": "Weekly Lite", "base": 38, "price": 45}], "Free Fire Event Pack": [{"name": "100 Diamonds", "base": 74, "price": 85}, {"name": "315 Diamonds", "base": 215, "price": 240}, {"name": "505 Diamonds", "base": 334, "price": 370}, {"name": "725 Diamonds", "base": 473, "price": 525}, {"name": "1015 Diamonds", "base": 666, "price": 735}, {"name": "1505 Diamonds", "base": 968, "price": 1065}, {"name": "2015 Diamonds", "base": 1300, "price": 1435}], "Free Fire Level Up Pass": [{"name": "Level 6", "base": 38, "price": 45}, {"name": "Level 10", "base": 65, "price": 75}, {"name": "Level 15", "base": 65, "price": 75}, {"name": "Level 20", "base": 65, "price": 75}, {"name": "Level 25", "base": 65, "price": 75}, {"name": "Level 30", "base": 90, "price": 100}, {"name": "All Level (6–30)", "base": 385, "price": 425}], "PUBG Mobile UC & Packs": [{"name": "60 UC", "base": 128, "price": 145}, {"name": "120 UC", "base": 255, "price": 285}, {"name": "180 UC", "base": 383, "price": 425}, {"name": "325 UC", "base": 649, "price": 715}, {"name": "385 UC", "base": 775, "price": 855}, {"name": "660 UC", "base": 1299, "price": 1430}, {"name": "985 UC", "base": 1945, "price": 2140}, {"name": "1800 UC", "base": 3244, "price": 3570}, {"name": "2460 UC", "base": 4540, "price": 4995}, {"name": "3850 UC", "base": 6488, "price": 7140}, {"name": "8100 UC", "base": 12978, "price": 14280}, {"name": "16200 UC", "base": 25955, "price": 28555}, {"name": "24300 UC", "base": 38932, "price": 42830}, {"name": "Prime (1 Month)", "base": 124, "price": 140}, {"name": "Prime (3 Month)", "base": 370, "price": 410}, {"name": "Prime (6 Month)", "base": 740, "price": 815}, {"name": "Prime (12 Month)", "base": 1480, "price": 1630}, {"name": "Prime Plus (1 Month)", "base": 1233, "price": 1360}, {"name": "Prime Plus (3 Month)", "base": 3699, "price": 4070}, {"name": "Prime Plus (6 Month)", "base": 7397, "price": 8140}, {"name": "Prime Plus (12 Month)", "base": 14792, "price": 16275}, {"name": "Weekly Deal Pack 1", "base": 124, "price": 140}, {"name": "Weekly Deal Pack 2", "base": 372, "price": 410}, {"name": "Elite Pass (LV 1–50)", "base": 743, "price": 820}, {"name": "Elite Pass (LV 1–100)", "base": 1486, "price": 1635}, {"name": "Elite Pass Plus (LV 1–100)", "base": 3715, "price": 4090}, {"name": "Upgradeable Firearm Materials", "base": 370, "price": 410}, {"name": "Weekly Mythic Emblem Value", "base": 372, "price": 410}, {"name": "Mythic Emblem Pack", "base": 617, "price": 680}, {"name": "First Purchase Pack", "base": 124, "price": 140}]};
+let active=Object.keys(defaults)[0],selected=null;
+function getData(){try{return JSON.parse(localStorage.getItem('mollaTopupPrices'))||defaults}catch(e){return defaults}}
+function renderTabs(){let d=getData();document.getElementById('tabs').innerHTML=Object.keys(d).map(k=>`<button class="${k===active?'active':''}" onclick="active=${JSON.stringify(k)};selected=null;render()">${k}</button>`).join('')}
+function render(){let d=getData();if(!d[active])active=Object.keys(d)[0];renderTabs();document.getElementById('packages').innerHTML=(d[active]||[]).map((p,i)=>`<div class="pack ${selected===i?'selected':''}" onclick="selected=${i};render()"><b>${p.name}</b><span class="price">৳ ${Number(p.price).toLocaleString('en-BD')}</span></div>`).join('')}
+function order(){let d=getData(),p=(d[active]||[])[selected];if(!p)return alert('আগে একটি প্যাকেজ নির্বাচন করুন');let player=document.getElementById('player').value.trim(),phone=document.getElementById('phone').value.trim(),trx=document.getElementById('trx').value.trim();if(!player||!phone||!trx)return alert('Player ID, মোবাইল নম্বর ও Transaction ID পূরণ করুন');let msg=`Molla Topup Order\\nGame/Category: ${active}\\nPackage: ${p.name}\\nPrice: ৳${p.price}\\nPlayer ID: ${player}\\nServer ID: ${document.getElementById('server').value}\\nPhone: ${phone}\\nPayment: ${document.getElementById('method').value}\\nTrxID: ${trx}`;document.getElementById('result').innerText=msg; if(navigator.clipboard)navigator.clipboard.writeText(msg).catch(()=>{});}
+render();
+</script></body></html>
