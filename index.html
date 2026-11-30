@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1b">
+<title>Molla Topup | Game Top-up Store</title>
+<style>
+:root{--bg:#090d1b;--panel:#121a2e;--panel2:#18233d;--text:#f5f7ff;--muted:#aab5cc;--a:#8b5cf6;--b:#22d3ee;--line:#283653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#25205a 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+.wrap{width:min(1100px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:23px;font-weight:900;letter-spacing:.5px}.brand span{color:var(--b)}.tag{border:1px solid #31566a;color:#8deaff;border-radius:30px;padding:7px 12px;font-size:12px}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}.eyebrow{color:var(--b);font-weight:700;font-size:13px;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);line-height:1.8}.hero-card{background:linear-gradient(145deg,#28205d,#142c4c);border:1px solid #51418a;border-radius:24px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 60px #0006}.orb{font-size:52px}.hero-card strong{font-size:25px}.hero-card small{color:#c8d6ee}
+section{padding:25px 0 35px}.section-title{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:17px;cursor:pointer;transition:.2s}.game:hover,.game.active{border-color:var(--b);transform:translateY(-2px);background:var(--panel2)}.game .emoji{font-size:30px}.game b{display:block;margin-top:9px}.game small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:22px}.box h3{margin:0 0 16px}.field{margin:13px 0}.field label{display:block;color:#cbd5e1;font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;background:#0b1223;border:1px solid #34415e;color:white;border-radius:10px;padding:13px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--b)}.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pkg{border:1px solid #35415c;border-radius:12px;padding:12px;background:#0d1528;cursor:pointer}.pkg.selected{border-color:var(--a);background:#211b45}.pkg small{display:block;color:var(--muted);margin-top:5px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.payinfo{background:#0c1426;border:1px dashed #465779;border-radius:12px;padding:13px;margin-top:12px;color:#dbeafe;font-size:13px}.btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px;color:#07111e;background:linear-gradient(90deg,var(--b),#a78bfa);cursor:pointer;margin-top:10px}.notice{color:#fbd38d;font-size:12px;line-height:1.6;margin-top:12px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:760px){.hero,.layout{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.hero{padding-top:20px}.hero-card{min-height:170px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand">MOLLA <span>TOPUP</span></div><div class="tag">MANUAL TOP-UP STORE</div></header>
+<main class="wrap">
+<div class="hero">
+ <div><div class="eyebrow">YOUR GAMING TOP-UP STORE</div><h1>Level Up.<br><span style="color:#67e8f9">Top Up Fast.</span></h1><p>Free Fire, PUBG Mobile এবং আরও গেমের টপ-আপ অর্ডার দিন সহজেই। পেমেন্ট যাচাই করে ম্যানুয়ালি অর্ডার সম্পন্ন করা হবে।</p></div>
+ <div class="hero-card"><div class="orb">🎮 💎</div><div><strong>Molla Topup</strong><br><small>Simple • Secure • Manual Order</small></div></div>
+</div>
+<section><h2 class="section-title">গেম নির্বাচন করুন</h2><p class="sub">যে গেমে টপ-আপ করতে চান সেটি বেছে নিন।</p>
+<div class="games" id="games">
+ <div class="game active" data-game="Free Fire"><span class="emoji">🔥</span><b>Free Fire</b><small>Diamond Top-up</small></div>
+ <div class="game" data-game="PUBG Mobile"><span class="emoji">🪖</span><b>PUBG Mobile</b><small>UC Top-up</small></div>
+ <div class="game" data-game="Free Fire MAX"><span class="emoji">💎</span><b>Free Fire MAX</b><small>Diamond Top-up</small></div>
+ <div class="game" data-game="Other Games"><span class="emoji">🕹️</span><b>অন্যান্য গেম</b><small>Contact for availability</small></div>
+</div></section>
+<section><h2 class="section-title">অর্ডার তৈরি করুন</h2><p class="sub">সঠিক Player ID দিন। ভুল ID দিলে অর্ডার সম্পন্ন নাও হতে পারে।</p>
+<div class="layout">
+ <div class="box"><h3>১. গেম ও প্যাকেজ</h3>
+  <div class="field"><label>নির্বাচিত গেম</label><input id="gameName" value="Free Fire" readonly></div>
+  <div class="field"><label>প্যাকেজ</label><div class="packages" id="packages">
+   <div class="pkg selected" data-package="Starter pack (demo)" data-price="Demo price">Starter Pack<small>দাম পরে যোগ হবে</small></div>
+   <div class="pkg" data-package="Popular pack (demo)" data-price="Demo price">Popular Pack<small>দাম পরে যোগ হবে</small></div>
+   <div class="pkg" data-package="Value pack (demo)" data-price="Demo price">Value Pack<small>দাম পরে যোগ হবে</small></div>
+   <div class="pkg" data-package="Custom pack (demo)" data-price="Demo price">Custom Pack<small>দাম পরে যোগ হবে</small></div>
+  </div></div>
+  <div class="field"><label>Player ID / Character ID</label><input id="player" placeholder="আপনার Player ID লিখুন"></div>
+  <div class="field"><label>Server ID (যদি প্রযোজ্য হয়)</label><input id="server" placeholder="Server ID"></div>
+ </div>
+ <div class="box"><h3>২. পেমেন্ট ও যোগাযোগ</h3>
+  <div class="field"><label>পেমেন্ট মাধ্যম</label><select id="method"><option>bKash</option><option>Nagad</option></select></div>
+  <div class="payinfo"><b>পেমেন্ট নম্বর:</b> <span style="color:#fbd38d">এখানে আপনার অনুমোদিত ব্যবসায়িক নম্বর যোগ করুন</span><br><span class="hint">পেমেন্ট নেওয়ার আগে নম্বর ও ব্যবসার অনুমতি যাচাই করুন।</span></div>
+  <div class="field"><label>Transaction ID</label><input id="trx" placeholder="পেমেন্টের TrxID"></div>
+  <div class="field"><label>যোগাযোগের নম্বর</label><input id="contact" placeholder="01XXXXXXXXX"></div>
+  <button class="btn" id="submit">অর্ডার তথ্য তৈরি করুন</button>
+  <p class="notice">এটি একটি প্রাথমিক ডেমো। এখনো কোনো টাকা নেওয়া, অর্ডার সংরক্ষণ, SMS বা স্বয়ংক্রিয় টপ-আপ চালু নেই। লাইভ করার আগে নিরাপদ সার্ভার, ডেটাবেস, গোপনীয়তা নীতি ও অ্যাডমিন লগইন প্রয়োজন।</p>
+ </div>
+</div>
+<div class="box" id="result" style="display:none;margin-top:18px"><h3>অর্ডারের সারাংশ</h3><pre id="summary" style="white-space:pre-wrap;color:#dbeafe;font-family:inherit"></pre><p class="hint">এই সারাংশটি কপি করে সাইটের মালিক/সাপোর্টে পাঠানোর জন্য। ডেমো অর্ডারটি সার্ভারে জমা হয়নি।</p></div>
+</section>
+</main>
+<footer class="wrap footer">© 2026 Molla Topup. All rights reserved. | Demo website — not accepting payments.</footer>
+<script>
+let chosenPackage=document.querySelector('.pkg.selected');
+document.querySelectorAll('.game').forEach(el=>el.addEventListener('click',()=>{
+ document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+ document.getElementById('gameName').value=el.dataset.game;
+}));
+document.querySelectorAll('.pkg').forEach(el=>el.addEventListener('click',()=>{
+ document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');chosenPackage=el;
+}));
+document.getElementById('submit').addEventListener('click',()=>{
+ const player=document.getElementById('player').value.trim();
+ const trx=document.getElementById('trx').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ if(!player||!trx||!contact){alert('Player ID, Transaction ID এবং যোগাযোগের নম্বর পূরণ করুন।');return;}
+ const lines=[
+ 'MOLLA TOPUP — DEMO ORDER',
+ 'Game: '+document.getElementById('gameName').value,
+ 'Package: '+chosenPackage.dataset.package,
+ 'Price: Not configured',
+ 'Player ID: '+player,
+ 'Server ID: '+(document.getElementById('server').value.trim()||'Not provided'),
+ 'Payment: '+document.getElementById('method').value,
+ 'Transaction ID: '+trx,
+ 'Contact: '+contact
+ ];
+ document.getElementById('summary').textContent=lines.join('\n');
+ document.getElementById('result').style.display='block';
+});
+</script>
+</body></html>
